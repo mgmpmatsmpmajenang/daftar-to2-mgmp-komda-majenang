@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pendaftaran Peserta Try Out TKA 2 - MGMP Matematika</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { background-color: #f3f4f6; }
+        .header-gradient { background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%); }
+        .custom-shadow { box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1); }
+        .logo-container {
+            width: 65px;
+            height: 65px;
+            background-color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);
+            padding: 5px;
+        }
+        .logo-container img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+        /* Style khusus untuk label pertanyaan agar lebih besar dan berwarna biru */
+        .form-label {
+            display: block;
+            font-size: 1.125rem; /* Ukuran text-lg */
+            font-weight: 700;
+            color: #1e40af; /* Warna blue-800 */
+            margin-bottom: 0.5rem;
+        }
+    </style>
+</head>
+<body class="min-h-screen py-8 px-4">
+
+    <div class="max-w-2xl mx-auto bg-white rounded-2xl overflow-hidden custom-shadow">
+        
+        <!-- Header Banner -->
+        <div class="header-gradient p-6 md:p-8 text-white relative">
+            <div class="grid grid-cols-[70px_1fr_70px] items-center gap-2">
+                <div class="flex justify-start">
+                    <div class="logo-container">
+                        <img src="https://lh3.googleusercontent.com/d/1a8wR1NoZtR1tKnC84UGS3SsHkIDJDAAn" alt="Logo MGMP Matematika" onerror="this.src='https://ui-avatars.com/api/?name=MGMP+MTK&background=fff&color=1e40af'">
+                    </div>
+                </div>
+                <div class="text-center">
+                    <h1 class="text-lg md:text-2xl font-bold uppercase tracking-tight leading-tight">
+                        Musyawarah Guru Mata Pelajaran<br>Matematika SMP
+                    </h1>
+                    <p class="text-yellow-400 font-bold tracking-widest mt-1 uppercase text-xs md:text-sm">Komda Majenang</p>
+                </div>
+                <div class="hidden md:block"></div>
+            </div>
+            <div class="h-1 w-full bg-white/20 rounded-full mt-6"></div>
+        </div>
+
+        <!-- Info Section -->
+        <div class="p-8 border-b border-gray-100 text-left">
+            <h2 class="text-2xl font-extrabold text-gray-800 mb-4">Pendaftaran Peserta Try Out TKA 2</h2>
+            <div class="bg-blue-50 border-l-4 border-blue-500 p-4 rounded-r-lg text-sm text-left">
+                <p class="font-bold text-blue-800 mb-1 text-base">Ketentuan:</p>
+                <ol class="list-decimal ml-5 text-gray-700 space-y-1">
+                    <li>Peserta adalah seluruh siswa SMP khususnya Komda Majenang yang mendaftar.</li>
+                    <li>Kegiatan ini bersifat sukarela.</li>
+                    <li>Kegiatan akan dilaksanakan pada hari Jumat tanggal 13 Februari dan Sabtu 14 Februari 2026. (pilih sesuai dengan situasi dan kondisi)</li>
+                    <li>Bagi sekolah yang <b>baru pertama kali ikut (tidak ikut TO 1)</b>, wajib mengunduh template data peserta pada tautan berikut: <a href="https://docs.google.com/spreadsheets/d/1UAfsCP3aDxaXOPhALw3mIkcnuLz6k_-vzvBnBnrCuxM/edit?usp=sharing" target="_blank" class="text-blue-600 underline font-bold hover:text-blue-800 transition-colors">Unduh Template Excel</a></li>
+                </ol>
+            </div>
+        </div>
+
+        <!-- Main Form -->
+        <form id="registrationForm" class="p-8 space-y-8 text-left">
+            <div class="grid grid-cols-1 gap-8">
+                
+                <!-- 1. Nama Sekolah -->
+                <div>
+                    <label for="nama_sekolah" class="form-label">Nama Sekolah *</label>
+                    <div id="schoolLoader" class="text-xs text-blue-600 mb-1 hidden italic">Memuat data sekolah...</div>
+                    <select id="nama_sekolah" name="nama_sekolah" required 
+                        class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none transition-all text-gray-700">
+                        <option value="">-- Pilih Sekolah --</option>
+                        <option value="Lainnya">Lainnya / Sekolah Tidak Terdaftar</option>
+                    </select>
+                </div>
+
+                <!-- Input Nama Sekolah Manual -->
+                <div id="manualSchoolContainer" class="hidden">
+                    <label for="nama_sekolah_manual" class="form-label !text-blue-600">Tulis Nama Sekolah Anda *</label>
+                    <input type="text" id="nama_sekolah_manual" name="nama_sekolah_manual" 
+                        class="w-full px-4 py-3 border border-blue-300 bg-blue-50 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none"
+                        placeholder="Ketik nama sekolah lengkap">
+                </div>
+
+                <!-- 2. NPSN -->
+                <div>
+                    <label for="npsn" class="form-label">NPSN *</label>
+                    <input type="text" id="npsn" name="npsn" required 
+                        class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none"
+                        placeholder="Masukkan NPSN Sekolah">
+                </div>
+
+                <!-- 3. Jumlah Peserta -->
+                <div>
+                    <label for="jumlah_peserta" class="form-label">Jumlah Peserta *</label>
+                    <input type="number" id="jumlah_peserta" name="jumlah_peserta" required min="1"
+                        class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none"
+                        placeholder="Jumlah siswa yang didaftarkan">
+                </div>
+
+                <!-- 4. Hari Kegiatan -->
+                <div>
+                    <label for="hari_kegiatan" class="form-label">Hari Kegiatan *</label>
+                    <select id="hari_kegiatan" name="hari_kegiatan" required 
+                        class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none">
+                        <option value="">-- Pilih Hari --</option>
+                        <option value="Jumat">Jumat</option>
+                        <option value="Sabtu">Sabtu</option>
+                    </select>
+                </div>
+
+                <!-- 5. Waktu Kegiatan -->
+                <div>
+                    <label for="waktu_kegiatan" class="form-label">Waktu Kegiatan *</label>
+                    <input type="text" id="waktu_kegiatan" name="waktu_kegiatan" required 
+                        class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none"
+                        placeholder="Contoh: 08:00 - 10:00 WIB">
+                </div>
+
+                <!-- 6. Apakah ikut TO 1? -->
+                <div>
+                    <label for="ikut_to1" class="form-label">Apakah ikut TO 1? *</label>
+                    <select id="ikut_to1" name="ikut_to1" required 
+                        class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none">
+                        <option value="">-- Pilih Jawaban --</option>
+                        <option value="Ya">Ya</option>
+                        <option value="Tidak">Tidak</option>
+                    </select>
+                </div>
+
+                <!-- 7. Upload Data Peserta (Muncul jika Jawab "Tidak") -->
+                <div id="uploadContainer" class="hidden">
+                    <label for="file_pendukung" class="form-label !text-red-600">Upload Data Peserta *</label>
+                    <input type="file" id="file_pendukung" name="file_pendukung" 
+                        accept=".xlsx, .xls, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/vnd.ms-excel"
+                        class="w-full px-4 py-3 border border-dashed border-red-300 rounded-lg bg-red-50 focus:ring-2 focus:ring-red-500 outline-none">
+                    <p class="text-xs text-red-500 mt-2 italic font-semibold">Wajib mengunggah data peserta dalam format Excel (.xlsx atau .xls) sesuai template.</p>
+                    <div id="fileError" class="hidden text-xs text-white bg-red-600 p-2 mt-2 rounded">Hanya file Excel (.xlsx atau .xls) yang diperbolehkan!</div>
+                </div>
+
+                <!-- 8. Nama CP -->
+                <div>
+                    <label for="nama_pendaftar" class="form-label">Nama Pendaftar / CP *</label>
+                    <input type="text" id="nama_pendaftar" name="nama_pendaftar" required 
+                        class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none"
+                        placeholder="Nama penanggung jawab">
+                </div>
+            </div>
+
+            <!-- Submit Button -->
+            <button type="submit" id="submitBtn"
+                class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-5 px-6 rounded-xl transition-all shadow-lg active:scale-95 flex items-center justify-center text-lg mt-4">
+                <span>Kirim Pendaftaran</span>
+            </button>
+        </form>
+
+        <div id="statusMessage" class="hidden mx-8 mb-8 p-4 rounded-lg text-center font-medium"></div>
+    </div>
+
+    <footer class="text-center mt-8 text-gray-500 text-sm">
+        &copy; 2026 MGMP Matematika SMP Kabupaten Cilacap - Komda Majenang
+    </footer>
+
+    <script>
+        const CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vT4kepy9UkCa0SJMVTeMKvdWRSDSIWL_Vg6MQVWXlJmPS4joS40x1oGFHJduxoOc4SIBIfplvzZ95W8/pub?output=csv";
+        const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzdOFLxU1hykDiqXMojFCqzRPxuftoFRb52aVSUF8BHONkgzCM46F_nV3hT6smN9nq9/exec"; 
+
+        const form = document.getElementById('registrationForm');
+        const btn = document.getElementById('submitBtn');
+        const statusMsg = document.getElementById('statusMessage');
+        const schoolSelect = document.getElementById('nama_sekolah');
+        const manualSchoolContainer = document.getElementById('manualSchoolContainer');
+        const manualSchoolInput = document.getElementById('nama_sekolah_manual');
+        const schoolLoader = document.getElementById('schoolLoader');
+        const ikutTo1Select = document.getElementById('ikut_to1');
+        const uploadContainer = document.getElementById('uploadContainer');
+        const fileInput = document.getElementById('file_pendukung');
+        const fileError = document.getElementById('fileError');
+
+        async function fetchSchools() {
+            schoolLoader.classList.remove('hidden');
+            try {
+                const response = await fetch(CSV_URL);
+                const data = await response.text();
+                const rows = data.split('\n').slice(1); 
+                rows.forEach(row => {
+                    const cols = row.split(',');
+                    const schoolName = cols[3]; 
+                    if (schoolName && schoolName.trim() !== "") {
+                        const option = document.createElement('option');
+                        option.value = schoolName.trim().replace(/"/g, '');
+                        option.textContent = schoolName.trim().replace(/"/g, '');
+                        schoolSelect.insertBefore(option, schoolSelect.lastElementChild);
+                    }
+                });
+            } catch (error) {
+                console.error("Gagal memuat data sekolah:", error);
+            } finally {
+                schoolLoader.classList.add('hidden');
+            }
+        }
+
+        fetchSchools();
+
+        schoolSelect.addEventListener('change', (e) => {
+            if (e.target.value === 'Lainnya') {
+                manualSchoolContainer.classList.remove('hidden');
+                manualSchoolInput.required = true;
+            } else {
+                manualSchoolContainer.classList.add('hidden');
+                manualSchoolInput.required = false;
+                manualSchoolInput.value = "";
+            }
+        });
+
+        fileInput.addEventListener('change', function() {
+            const file = this.files[0];
+            if (file) {
+                const fileName = file.name.toLowerCase();
+                const isExcel = fileName.endsWith('.xlsx') || fileName.endsWith('.xls');
+                if (!isExcel) {
+                    fileError.classList.remove('hidden');
+                    this.value = ''; 
+                } else {
+                    fileError.classList.add('hidden');
+                }
+            }
+        });
+
+        ikutTo1Select.addEventListener('change', (e) => {
+            if (e.target.value === 'Tidak') {
+                uploadContainer.classList.remove('hidden');
+                fileInput.required = true;
+            } else {
+                uploadContainer.classList.add('hidden');
+                fileInput.required = false;
+                fileError.classList.add('hidden');
+            }
+        });
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            if (ikutTo1Select.value === 'Tidak' && fileInput.files.length > 0) {
+                const fileName = fileInput.files[0].name.toLowerCase();
+                if (!(fileName.endsWith('.xlsx') || fileName.endsWith('.xls'))) {
+                    fileError.classList.remove('hidden');
+                    return;
+                }
+            }
+
+            btn.disabled = true;
+            btn.innerHTML = '<span class="animate-spin mr-2">⏳</span> Sedang Mengirim...';
+            statusMsg.classList.add('hidden');
+
+            const formData = new FormData(form);
+            const dataObj = Object.fromEntries(formData.entries());
+
+            if (dataObj.nama_sekolah === 'Lainnya') {
+                dataObj.nama_sekolah = dataObj.nama_sekolah_manual;
+            }
+
+            try {
+                if (fileInput.files.length > 0) {
+                    const file = fileInput.files[0];
+                    dataObj.file_data = await toBase64(file);
+                    dataObj.file_name = file.name;
+                    dataObj.file_type = file.type;
+                }
+
+                await fetch(SCRIPT_URL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    body: JSON.stringify(dataObj)
+                });
+
+                showStatus("Pendaftaran Berhasil! Terima kasih.", "bg-green-100 text-green-700");
+                form.reset();
+                uploadContainer.classList.add('hidden');
+                manualSchoolContainer.classList.add('hidden');
+                
+                // Menghilangkan notifikasi setelah 5 detik
+                setTimeout(() => {
+                    statusMsg.classList.add('hidden');
+                }, 5000);
+
+            } catch (err) {
+                showStatus("Gagal mengirim data. Pastikan koneksi internet stabil.", "bg-red-100 text-red-700");
+                
+                // Menghilangkan pesan error setelah 5 detik juga
+                setTimeout(() => {
+                    statusMsg.classList.add('hidden');
+                }, 5000);
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = 'Kirim Pendaftaran';
+            }
+        });
+
+        const toBase64 = file => new Promise((resolve, reject) => {
+            const reader = new FileReader();
+            reader.readAsDataURL(file);
+            reader.onload = () => resolve(reader.result.split(',')[1]);
+            reader.onerror = error => reject(error);
+        });
+
+        function showStatus(msg, classes) {
+            statusMsg.innerText = msg;
+            statusMsg.className = `mx-8 mb-8 p-4 rounded-lg text-center font-medium ${classes}`;
+            statusMsg.classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
